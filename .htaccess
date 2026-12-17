@@ -1,0 +1,21 @@
+<IfModule mod_rewrite.c>
+
+    # Habilitamos la reescritura de URLs
+    RewriteEngine On
+
+    # Definimos la carpeta raíz del proyecto
+    RewriteBase /app_productos/
+
+    # Bloqueamos el acceso directo a carpetas internas
+    RewriteRule ^(application|system)(/|$) - [F,L]
+
+    # No reescribimos archivos que ya existen
+    RewriteCond %{REQUEST_FILENAME} !-f
+
+    # No reescribimos directorios que ya existen
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Redirigimos internamente las peticiones a CodeIgniter
+    RewriteRule ^(.*)$ index.php/$1 [L,QSA]
+
+</IfModule>
