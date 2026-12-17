@@ -35,22 +35,5 @@ class Productos_model extends CI_Model {
         $this->db->where('id', $id);
         return $this->db->delete('tablaProductos');
     }
-
-
-    // FALTA CREAR método que consulta los productos dado un ID especifico
-    // public function obtener_productos_porId($id){
-    //     $this->db->select('*');               // Seleccionamos todos los campos de los productos       
-    //     $this->db->from('compras_productos'); // Indicamos la tabla que vamos a consultar
-    //     $this->db->where('id', "$id");        // Indicamos la condición que debe cumplir la búsqueda
-    //     $consulta = $this->db->get();         // Ejecutamos la consulta SQL
-        
-    //     $resultado = $consulta->result();     // Recuperamos y convertimos los registros en un array de objetos
-    //     return $resultado;                    // Devolvemos los resultados al controlador
-    // }
-
-    // public function insertar_producto ($datos){                  // falta
-    //         return $this->db->insert('tablaProductos', $datos);
-    //     }
-
 }
 ?>
